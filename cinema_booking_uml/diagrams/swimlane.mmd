@@ -1,0 +1,32 @@
+graph TD
+    subgraph Customer
+        C1(Login) --> C2(Select Movie)
+        C2 --> C3(Select Seats)
+        C3 --> C4(Initiate Payment)
+    end
+
+    subgraph "Cinema System"
+        S1[Display Movies]
+        S2[Validate Booking]
+        S3[Request Payment]
+        S4[Generate Ticket]
+        S5[Confirm Success]
+        S6[Display Error]
+
+        C1 --> S1
+        S1 --> C2
+        C3 --> S2
+        S2 --> S3
+        S3 --> P1
+        P2 -- Success --> S4
+        P2 -- Failure --> S6
+        S4 --> S5
+        S5 --> C5(Receive Ticket)
+    end
+
+    subgraph "Payment Gateway"
+        P1[Verify Payment]
+        P2{Return Status}
+
+        P1 --> P2
+    end

@@ -1,0 +1,34 @@
+sequenceDiagram
+    actor Customer
+    participant FrontEnd
+    participant BookingController
+    participant MovieSystem
+    participant PaymentGateway
+    participant TicketSystem
+
+    Customer->>FrontEnd: Select Movie & ShowTime
+    FrontEnd->>BookingController: Request Seat Availability
+    BookingController->>MovieSystem: Check Seats(movieId, showId)
+    MovieSystem-->>BookingController: Seat Status
+    BookingController-->>FrontEnd: Display Available Seats
+
+    Customer->>FrontEnd: Select Seats & Confirm Booking
+    FrontEnd->>BookingController: Process Booking(seats, userId)
+
+    BookingController->>PaymentGateway: Process Payment(amount)
+    activate PaymentGateway
+
+    alt Payment Successful
+        PaymentGateway-->>BookingController: Payment Success
+        BookingController->>TicketSystem: Generate Ticket(bookingId)
+        activate TicketSystem
+        TicketSystem-->>BookingController: Ticket Details (QR Code)
+        deactivate TicketSystem
+        BookingController-->>FrontEnd: Show Success & Ticket
+        FrontEnd-->>Customer: Provide Confirmation
+    else Payment Failed
+        PaymentGateway-->>BookingController: Payment Failed
+        deactivate PaymentGateway
+        BookingController-->>FrontEnd: Show Error Message
+        FrontEnd-->>Customer: Notify Failure
+    end

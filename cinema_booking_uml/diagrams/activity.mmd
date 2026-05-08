@@ -1,0 +1,20 @@
+stateDiagram-v2
+    [*] --> Login
+    Login --> BrowseMovies
+    BrowseMovies --> SelectMovie
+    SelectMovie --> SelectShowTime
+    SelectShowTime --> SelectSeats
+    SelectSeats --> ProceedToPayment
+
+    state payment_decision <<choice>>
+    ProceedToPayment --> payment_decision
+
+    payment_decision --> ConfirmBooking : Payment Successful
+    payment_decision --> ShowPaymentError : Payment Failed
+
+    ConfirmBooking --> GenerateTicket
+    GenerateTicket --> SendConfirmation
+    SendConfirmation --> [*]
+
+    ShowPaymentError --> ProceedToPayment : Retry
+    ShowPaymentError --> [*] : Cancel

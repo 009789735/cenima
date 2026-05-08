@@ -1,0 +1,50 @@
+graph TD
+    subgraph "Cinema Ticket Booking System"
+        UC1(Register)
+        UC2(Login)
+        UC3(Browse Movies)
+        UC4(Search Movie)
+        UC5(View Movie Details)
+        UC6(Select Seats)
+        UC7(Book Ticket)
+        UC8(Make Payment)
+        UC9(Cancel Booking)
+        UC10(Receive Confirmation)
+        UC11(Add Movie)
+        UC12(Edit Movie)
+        UC13(Delete Movie)
+        UC14(Manage Schedules)
+        UC15(Manage Users)
+        UC16(View Reports)
+        UC17(Process Payment)
+        UC18(Validate Payment)
+
+        UC7 -.->|"<<include>>"| UC6
+        UC8 -.->|"<<include>>"| UC18
+        UC10 -.->|"<<extend>>"| UC7
+    end
+
+    Customer((Customer))
+    Admin((Admin))
+    PaymentSystem((Payment System))
+
+    Customer --> UC1
+    Customer --> UC2
+    Customer --> UC3
+    Customer --> UC4
+    Customer --> UC5
+    Customer --> UC7
+    Customer --> UC8
+    Customer --> UC9
+
+    Admin --> UC2
+    Admin --> UC11
+    Admin --> UC12
+    Admin --> UC13
+    Admin --> UC14
+    Admin --> UC15
+    Admin --> UC16
+
+    PaymentSystem --> UC17
+    PaymentSystem --> UC18
+    UC8 --- PaymentSystem

@@ -1,0 +1,71 @@
+classDiagram
+    class User {
+        +int userId
+        +String name
+        +String email
+        +String password
+        +login()
+        +register()
+    }
+
+    class Customer {
+        +bookTicket()
+        +cancelBooking()
+    }
+
+    class Admin {
+        +addMovie()
+        +deleteMovie()
+        +manageSchedule()
+    }
+
+    class Movie {
+        +int movieId
+        +String title
+        +String genre
+        +int duration
+        +getMovieDetails()
+    }
+
+    class Booking {
+        +int bookingId
+        +Date bookingDate
+        +double totalPrice
+        +confirmBooking()
+    }
+
+    class Seat {
+        +String seatNumber
+        +String status
+        +reserveSeat()
+    }
+
+    class Payment {
+        +int paymentId
+        +double amount
+        +String paymentStatus
+        +processPayment()
+    }
+
+    class Ticket {
+        +int ticketId
+        +String qrCode
+        +generateTicket()
+    }
+
+    User <|-- Customer : Inheritance
+    User <|-- Admin : Inheritance
+
+    Customer "1" -- "0..*" Booking : books
+    Booking "1" *-- "1" Ticket : Composition
+
+    Movie "1" -- "0..*" Booking : has
+    Movie "1" o-- "1..*" Seat : Aggregation
+
+    Booking "1" -- "1" Payment : paid by
+    Payment ..> "1" PaymentGateway : Dependency (External)
+
+    class PaymentGateway {
+        <<interface>>
+        +verifyTransaction()
+    }
